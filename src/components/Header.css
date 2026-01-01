@@ -1,0 +1,387 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(245, 235, 220, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 20px rgba(157, 124, 98, 0.25);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-bottom: 1px solid rgba(157, 124, 98, 0.4);
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 30px rgba(107, 78, 58, 0.3);
+  background: rgba(250, 240, 225, 0.98);
+  border-bottom-color: rgba(107, 78, 58, 0.5);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.2rem 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo-palacios {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.85rem;
+  color: #6B4E3A;
+  letter-spacing: -0.5px;
+  transition: all 0.3s ease;
+  text-shadow: 
+    0 2px 8px rgba(157, 124, 98, 0.3),
+    0 0 20px rgba(245, 235, 220, 0.2);
+  position: relative;
+}
+
+.logo-apart {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.85rem;
+  letter-spacing: -0.5px;
+  color: #6B4E3A;
+  transition: all 0.3s ease;
+  text-shadow: 
+    0 2px 8px rgba(157, 124, 98, 0.3),
+    0 0 20px rgba(245, 235, 220, 0.2);
+  position: relative;
+}
+
+.logo-link:hover .logo-palacios,
+.logo-link:hover .logo-apart {
+  color: #4a3d32;
+  text-shadow: 
+    0 2px 12px rgba(157, 124, 98, 0.4),
+    0 0 30px rgba(245, 235, 220, 0.3),
+    0 4px 16px rgba(107, 78, 58, 0.2);
+  transform: translateY(-1px);
+}
+
+.header.scrolled .logo-palacios {
+  font-size: 1.65rem;
+}
+
+.header.scrolled .logo-apart {
+  font-size: 1.65rem;
+}
+
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+  position: relative;
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 3px;
+  background: #6B4E3A;
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+  display: block;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(107, 78, 58, 0.3);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav button {
+  background: transparent;
+  border: none;
+  color: #6B4E3A;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 0.5rem 1.2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  letter-spacing: 0.3px;
+  z-index: 1;
+  text-transform: none;
+}
+
+.nav button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1.5px;
+  background: rgba(107, 78, 58, 0.8);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav button:hover {
+  color: #4a3d32;
+}
+
+.nav button:hover::after {
+  width: 80%;
+}
+
+.nav button:active {
+  color: #4a3d32;
+}
+
+/* Efecto activo para el botón actual */
+.nav button.active {
+  color: #4a3d32;
+  font-weight: 500;
+}
+
+.nav button.active::after {
+  width: 80%;
+  background: rgba(107, 78, 58, 1);
+  height: 2px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .header-container {
+    padding: 1.1rem 25px;
+    gap: 1.5rem;
+  }
+  
+  .logo-palacios {
+    font-size: 1.7rem;
+  }
+  
+  .logo-apart {
+    font-size: 1.7rem;
+    letter-spacing: -0.5px;
+  }
+  
+  .header.scrolled .logo-palacios {
+    font-size: 1.55rem;
+  }
+  
+  .header.scrolled .logo-apart {
+    font-size: 1.55rem;
+  }
+  
+  .nav button {
+    font-size: 1rem;
+    padding: 0.7rem 1.3rem;
+  }
+}
+
+/* Tablet pequeña y móvil grande */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem 20px;
+  }
+  
+  .logo-link {
+    justify-content: flex-start;
+  }
+  
+  .logo-palacios {
+    font-size: 1.5rem;
+  }
+  
+  .logo-apart {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+  
+  .header.scrolled .logo-palacios {
+    font-size: 1.4rem;
+  }
+  
+  .header.scrolled .logo-apart {
+    font-size: 1.4rem;
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .menu-overlay {
+    display: block;
+  }
+  
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: rgba(250, 240, 225, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 80px 20px 20px;
+    gap: 0.5rem;
+    box-shadow: -4px 0 30px rgba(107, 78, 58, 0.3);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  
+  .nav.open {
+    right: 0;
+  }
+  
+  .nav button {
+    font-size: 1rem;
+    padding: 1rem 1.5rem;
+    width: 100%;
+    text-align: left;
+    border-radius: 12px;
+    min-height: 48px;
+    justify-content: flex-start;
+  }
+  
+  .nav button:hover {
+    transform: translateX(5px);
+  }
+}
+
+/* Móvil */
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0.9rem 15px;
+    gap: 0.8rem;
+  }
+  
+  .logo-palacios {
+    font-size: 1.3rem;
+  }
+  
+  .logo-apart {
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+  }
+  
+  .header.scrolled .logo-palacios {
+    font-size: 1.2rem;
+  }
+  
+  .header.scrolled .logo-apart {
+    font-size: 1.2rem;
+  }
+  
+  .menu-toggle {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .nav {
+    width: 260px;
+    padding: 70px 15px 15px;
+  }
+  
+  .nav button {
+    font-size: 0.95rem;
+    padding: 0.9rem 1.2rem;
+  }
+}
+
+/* Móvil muy pequeño */
+@media (max-width: 360px) {
+  .header-container {
+    padding: 0.8rem 12px;
+  }
+  
+  .logo-palacios {
+    font-size: 1.1rem;
+  }
+  
+  .logo-apart {
+    font-size: 1.1rem;
+    letter-spacing: -0.5px;
+  }
+  
+  .menu-toggle {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .nav {
+    width: 240px;
+    padding: 65px 12px 12px;
+  }
+  
+  .nav button {
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+  }
+}

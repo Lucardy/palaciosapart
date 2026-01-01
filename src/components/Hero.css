@@ -1,0 +1,919 @@
+.hero-palacios-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #6b5b4f;
+  text-align: center;
+  padding: 120px 20px 80px;
+  overflow: hidden;
+}
+
+@media (min-width: 769px) {
+  .hero-palacios-section {
+    background-attachment: fixed;
+  }
+}
+
+/* Overlay principal con gradiente mejorado */
+.hero-palacios-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, rgba(232, 213, 196, 0.15) 0%, rgba(220, 190, 170, 0.12) 50%, rgba(232, 213, 196, 0.15) 100%),
+    linear-gradient(180deg, rgba(245, 235, 220, 0.08) 0%, rgba(240, 225, 210, 0.1) 100%),
+    radial-gradient(ellipse at center top, rgba(255, 250, 240, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at center bottom, rgba(212, 180, 160, 0.08) 0%, transparent 60%);
+  z-index: 0;
+  animation: hero-palacios-overlayPulse 15s ease-in-out infinite;
+}
+
+@keyframes hero-palacios-overlayPulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.1);
+  }
+}
+
+/* Orbs de gradiente animados */
+.hero-palacios-gradient-orbs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-palacios-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  animation: hero-palacios-orbFloat 25s ease-in-out infinite;
+}
+
+.hero-palacios-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(245, 235, 220, 0.4) 0%, rgba(212, 180, 160, 0.2) 40%, transparent 70%);
+  top: -150px;
+  left: -150px;
+  animation-duration: 30s;
+}
+
+.hero-palacios-orb-2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(250, 240, 225, 0.35) 0%, rgba(220, 190, 170, 0.2) 40%, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-duration: 35s;
+  animation-delay: -8s;
+}
+
+.hero-palacios-orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(245, 235, 220, 0.3) 0%, rgba(212, 180, 160, 0.15) 40%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-duration: 40s;
+  animation-delay: -15s;
+}
+
+@keyframes hero-palacios-orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* Partículas mejoradas */
+.hero-palacios-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-palacios-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(245, 235, 220, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(220, 190, 170, 0.6);
+  animation: hero-palacios-particleFloat 15s infinite ease-in-out;
+  animation-delay: var(--delay, 0s);
+  left: calc(var(--x, 50) * 1%);
+  top: calc(var(--y, 50) * 1%);
+}
+
+.hero-palacios-particle:nth-child(odd) {
+  width: 3px;
+  height: 3px;
+  background: rgba(212, 180, 160, 0.7);
+  box-shadow: 0 0 8px rgba(157, 124, 98, 0.5);
+}
+
+@keyframes hero-palacios-particleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(calc(var(--dx, 30) * 1px), calc(var(--dy, -50) * 1px)) scale(1.5);
+    opacity: 0.8;
+  }
+}
+
+/* Contenido principal */
+.hero-palacios-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-palacios-content.hero-palacios-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Badge de bienvenida */
+.hero-palacios-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.6rem;
+  background: rgba(255, 250, 240, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1.5px solid rgba(157, 124, 98, 0.4);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: #5a4a3e;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: hero-palacios-fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  box-shadow: 
+    0 8px 32px rgba(107, 78, 58, 0.2),
+    0 4px 16px rgba(157, 124, 98, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+}
+
+.hero-palacios-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 40px rgba(107, 78, 58, 0.25),
+    0 6px 20px rgba(157, 124, 98, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-color: rgba(157, 124, 98, 0.6);
+}
+
+.hero-palacios-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, rgba(157, 124, 98, 0.8), rgba(107, 78, 58, 0.9));
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(157, 124, 98, 0.6);
+  animation: hero-palacios-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hero-palacios-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* Contenedor del título */
+.hero-palacios-title-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 3rem;
+  padding: 3rem 0;
+}
+
+.hero-palacios-title-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 254, 248, 0.5), rgba(157, 124, 98, 0.6), rgba(255, 254, 248, 0.5), transparent);
+  opacity: 0;
+  animation: hero-palacios-fadeInLine 1.2s ease 0.5s forwards;
+  box-shadow: 0 0 20px rgba(157, 124, 98, 0.3);
+}
+
+.hero-palacios-title-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 254, 248, 0.5), rgba(107, 78, 58, 0.7), rgba(255, 254, 248, 0.5), transparent);
+  opacity: 0;
+  animation: hero-palacios-fadeInLine 1.2s ease 1.5s forwards;
+  box-shadow: 0 0 20px rgba(107, 78, 58, 0.4);
+}
+
+@keyframes hero-palacios-fadeInLine {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-palacios-title {
+  font-size: clamp(4.5rem, 13vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: -2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.hero-palacios-title-line {
+  display: block;
+  position: relative;
+  overflow: visible;
+}
+
+.hero-palacios-title-text {
+  display: inline-block;
+  position: relative;
+}
+
+/* "Palacios" - Tipografía elegante serif */
+.hero-palacios-title-first .hero-palacios-title-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-style: italic;
+  color: #FFFEF8;
+  letter-spacing: -1.5px;
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 12px 40px rgba(107, 78, 58, 0.5),
+    0 16px 60px rgba(157, 124, 98, 0.4),
+    0 0 100px rgba(212, 180, 160, 0.35),
+    0 0 150px rgba(245, 235, 220, 0.25),
+    3px 3px 6px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(80px) scale(0.7) rotateX(90deg);
+  animation: hero-palacios-titleRevealElegant 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  position: relative;
+  filter: drop-shadow(0 0 30px rgba(255, 254, 248, 0.4)) drop-shadow(0 0 60px rgba(255, 254, 248, 0.2));
+}
+
+.hero-palacios-title-first .hero-palacios-title-text::before {
+  display: none;
+}
+
+/* "Apart" - Misma tipografía y color que Palacios */
+.hero-palacios-title-second .hero-palacios-title-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1em;
+  letter-spacing: -1.5px;
+  color: #FFFEF8;
+  text-transform: none;
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 12px 40px rgba(107, 78, 58, 0.5),
+    0 16px 60px rgba(157, 124, 98, 0.4),
+    0 0 100px rgba(212, 180, 160, 0.35),
+    0 0 150px rgba(245, 235, 220, 0.25),
+    3px 3px 6px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(80px) scale(0.7) rotateX(90deg);
+  animation: hero-palacios-titleRevealElegant 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  position: relative;
+  filter: drop-shadow(0 0 30px rgba(255, 254, 248, 0.4)) drop-shadow(0 0 60px rgba(255, 254, 248, 0.2));
+}
+
+.hero-palacios-title-second .hero-palacios-title-text::before {
+  display: none;
+}
+
+@keyframes hero-palacios-titleRevealElegant {
+  0% {
+    opacity: 0;
+    transform: translateY(80px) scale(0.7) rotateX(90deg);
+  }
+  60% {
+    transform: translateY(-10px) scale(1.05) rotateX(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+
+.hero-palacios-title-second::after {
+  display: none;
+}
+
+@keyframes hero-palacios-underlineExpand {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    width: 110%;
+    opacity: 1;
+  }
+}
+
+/* Subtítulo */
+.hero-palacios-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  margin-bottom: 4rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: hero-palacios-fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+  color: #FFFEF8;
+  text-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 6px 20px rgba(107, 78, 58, 0.4),
+    0 0 40px rgba(157, 124, 98, 0.3),
+    0 0 60px rgba(212, 180, 160, 0.2);
+  position: relative;
+  padding: 0 1.5rem;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 15px rgba(255, 254, 248, 0.2));
+}
+
+.hero-palacios-subtitle::before,
+.hero-palacios-subtitle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 80px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 254, 248, 0.4), rgba(157, 124, 98, 0.6), rgba(255, 254, 248, 0.4), transparent);
+  opacity: 0;
+  animation: hero-palacios-fadeIn 0.8s ease 1.2s forwards;
+  box-shadow: 0 0 10px rgba(157, 124, 98, 0.3);
+}
+
+.hero-palacios-subtitle::before {
+  left: -80px;
+}
+
+.hero-palacios-subtitle::after {
+  right: -80px;
+}
+
+@keyframes hero-palacios-fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-palacios-fadeInUp {
+  to {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-palacios-fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Botones */
+.hero-palacios-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: hero-palacios-fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+}
+
+.hero-palacios-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border: none;
+  padding: 1.3rem 3.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+  transform-origin: center;
+  z-index: 1;
+  min-width: 240px;
+}
+
+.hero-palacios-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.hero-palacios-button:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.hero-palacios-button span {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-palacios-button svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Botón primario */
+.hero-palacios-button.hero-palacios-primary {
+  background: rgba(255, 250, 240, 0.95);
+  color: #6B4E3A;
+  box-shadow: 
+    0 12px 40px rgba(107, 78, 58, 0.3),
+    0 6px 20px rgba(157, 124, 98, 0.25),
+    0 0 0 0 rgba(157, 124, 98, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(157, 124, 98, 0.6);
+  font-weight: 600;
+}
+
+.hero-palacios-button.hero-palacios-primary:hover {
+  transform: translateY(-8px) scale(1.06);
+  box-shadow: 
+    0 30px 70px rgba(107, 78, 58, 0.4),
+    0 12px 30px rgba(157, 124, 98, 0.35),
+    0 0 50px rgba(157, 124, 98, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: rgba(255, 254, 248, 1);
+  color: #4a3d32;
+  border-color: rgba(107, 78, 58, 0.8);
+}
+
+.hero-palacios-button.hero-palacios-primary:hover svg {
+  transform: translateX(8px);
+}
+
+.hero-palacios-button.hero-palacios-primary:active {
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Botón secundario */
+.hero-palacios-button.hero-palacios-secondary {
+  background: rgba(255, 250, 240, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  color: #6B4E3A;
+  border: 2px solid rgba(157, 124, 98, 0.5);
+  box-shadow: 
+    0 12px 40px rgba(107, 78, 58, 0.25),
+    0 6px 20px rgba(157, 124, 98, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.hero-palacios-button.hero-palacios-secondary:hover {
+  transform: translateY(-8px) scale(1.06);
+  background: rgba(255, 254, 248, 0.9);
+  border-color: rgba(107, 78, 58, 0.7);
+  box-shadow: 
+    0 30px 70px rgba(107, 78, 58, 0.35),
+    0 12px 30px rgba(157, 124, 98, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.hero-palacios-button.hero-palacios-secondary:hover svg {
+  transform: translateY(2px);
+}
+
+.hero-palacios-button.hero-palacios-secondary:active {
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Indicador de scroll */
+.hero-palacios-scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: 
+    hero-palacios-slideInUp 1s ease 1.4s forwards,
+    hero-palacios-bounceVertical 2.5s ease-in-out infinite 2.4s;
+}
+
+.hero-palacios-scroll-arrow {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 254, 248, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 250, 240, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  box-shadow: 
+    0 6px 25px rgba(107, 78, 58, 0.3),
+    0 3px 12px rgba(157, 124, 98, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.hero-palacios-scroll-arrow:hover {
+  border-color: rgba(255, 254, 248, 0.9);
+  background: rgba(255, 254, 248, 0.95);
+  transform: translateY(8px) scale(1.1);
+  box-shadow: 
+    0 10px 40px rgba(107, 78, 58, 0.4),
+    0 6px 20px rgba(157, 124, 98, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.hero-palacios-scroll-arrow svg {
+  color: rgba(107, 78, 58, 0.95);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  animation: hero-palacios-scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes hero-palacios-scrollDown {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes hero-palacios-bounceVertical {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-12px);
+  }
+}
+
+@keyframes hero-palacios-slideInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-palacios-section {
+    padding: 110px 25px 70px;
+  }
+  
+  .hero-palacios-title {
+    font-size: clamp(4rem, 11vw, 7rem);
+  }
+  
+  .hero-palacios-title-container {
+    padding: 2rem 0;
+  }
+  
+  .hero-palacios-title-first .hero-palacios-title-text {
+    font-size: 1em;
+  }
+  
+  .hero-palacios-title-second .hero-palacios-title-text {
+    font-size: 1em;
+    letter-spacing: -1px;
+  }
+  
+  .hero-palacios-subtitle {
+    font-size: clamp(1.2rem, 2.8vw, 2rem);
+    margin-bottom: 3rem;
+  }
+  
+  .hero-palacios-button {
+    padding: 1.2rem 2.8rem;
+    font-size: 1rem;
+  }
+  
+  .hero-palacios-orb {
+    filter: blur(70px);
+  }
+  
+  .hero-palacios-orb-1 {
+    width: 350px;
+    height: 350px;
+  }
+  
+  .hero-palacios-orb-2 {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .hero-palacios-orb-3 {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* Tablet pequeña y móvil grande */
+@media (max-width: 768px) {
+  .hero-palacios-section {
+    min-height: 90vh;
+    padding: 100px 20px 60px;
+  }
+  
+  .hero-palacios-title {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+    margin-bottom: 1.5rem;
+    gap: 0.2rem;
+  }
+  
+  .hero-palacios-title-container {
+    padding: 1.5rem 0;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-palacios-title-container::before,
+  .hero-palacios-title-container::after {
+    width: 80px;
+  }
+  
+  .hero-palacios-title-first .hero-palacios-title-text {
+    font-size: 1em;
+  }
+  
+  .hero-palacios-title-second .hero-palacios-title-text {
+    font-size: 1em;
+    letter-spacing: -1px;
+  }
+  
+  .hero-palacios-subtitle {
+    font-size: clamp(1.1rem, 4vw, 1.6rem);
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+    padding: 0;
+  }
+  
+  .hero-palacios-subtitle::before,
+  .hero-palacios-subtitle::after {
+    display: none;
+  }
+  
+  .hero-palacios-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+  .hero-palacios-button {
+    padding: 1.1rem 2rem;
+    font-size: 0.95rem;
+    width: auto;
+    max-width: 280px;
+    min-width: 240px;
+  }
+  
+  .hero-palacios-orb {
+    filter: blur(60px);
+  }
+  
+  .hero-palacios-orb-1 {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .hero-palacios-orb-2 {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .hero-palacios-orb-3 {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .hero-palacios-scroll-indicator {
+    bottom: 30px;
+  }
+  
+  .hero-palacios-scroll-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .hero-palacios-scroll-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 480px) {
+  .hero-palacios-section {
+    min-height: 85vh;
+    padding: 90px 15px 50px;
+  }
+  
+  .hero-palacios-title {
+    font-size: clamp(2.5rem, 18vw, 3.5rem);
+    margin-bottom: 1.2rem;
+    gap: 0.15rem;
+  }
+  
+  .hero-palacios-title-container {
+    padding: 1.2rem 0;
+    margin-bottom: 1.2rem;
+  }
+  
+  .hero-palacios-title-container::before,
+  .hero-palacios-title-container::after {
+    width: 60px;
+    height: 1.5px;
+  }
+  
+  .hero-palacios-title-first .hero-palacios-title-text {
+    font-size: 1em;
+    letter-spacing: -0.3px;
+  }
+  
+  .hero-palacios-title-second .hero-palacios-title-text {
+    font-size: 1em;
+    letter-spacing: -0.3px;
+  }
+  
+  .hero-palacios-subtitle {
+    font-size: clamp(0.95rem, 4.5vw, 1.3rem);
+    margin-bottom: 2rem;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+  }
+  
+  .hero-palacios-buttons {
+    gap: 0.9rem;
+  }
+  
+  .hero-palacios-button {
+    padding: 1rem 1.8rem;
+    font-size: 0.9rem;
+    width: auto;
+    max-width: 260px;
+    min-width: 220px;
+    min-height: 48px; /* Tamaño táctil mínimo */
+  }
+  
+  .hero-palacios-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .hero-palacios-orb {
+    filter: blur(50px);
+  }
+  
+  .hero-palacios-orb-1 {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .hero-palacios-orb-2 {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .hero-palacios-orb-3 {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .hero-palacios-particles {
+    display: none; /* Ocultar partículas en móviles pequeños para mejor rendimiento */
+  }
+  
+  .hero-palacios-scroll-indicator {
+    bottom: 25px;
+  }
+  
+  .hero-palacios-scroll-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .hero-palacios-scroll-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Móvil muy pequeño */
+@media (max-width: 360px) {
+  .hero-palacios-section {
+    min-height: 80vh;
+    padding: 80px 12px 40px;
+  }
+  
+  .hero-palacios-title {
+    font-size: clamp(2rem, 20vw, 3rem);
+  }
+  
+  .hero-palacios-subtitle {
+    font-size: clamp(0.85rem, 5vw, 1.1rem);
+    margin-bottom: 1.8rem;
+  }
+  
+  .hero-palacios-button {
+    padding: 0.95rem 1.5rem;
+    font-size: 0.85rem;
+    max-width: 240px;
+    min-width: 200px;
+  }
+  
+  .hero-palacios-title-second .hero-palacios-title-text {
+    letter-spacing: -1px;
+  }
+}

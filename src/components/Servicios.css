@@ -1,0 +1,360 @@
+.servicios {
+  padding: 100px 20px;
+  background: linear-gradient(to bottom, #F5EBE0 0%, #F0E6D6 50%, #F5EBE0 100%);
+  position: relative;
+}
+
+.servicios::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(107, 78, 58, 0.5), transparent);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-intro {
+  font-size: 1.3rem;
+  color: #5a4a3e;
+  font-weight: 500;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.servicios-intro {
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.servicios-description {
+  font-size: 1.15rem;
+  color: #5a4a3e;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.servicio-card {
+  background: rgba(245, 235, 220, 0.8);
+  border: 2px solid rgba(157, 124, 98, 0.3);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(157, 124, 98, 0.15);
+}
+
+.servicio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(107, 78, 58, 0.7), rgba(107, 78, 58, 0.9));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.servicio-card:hover::before {
+  transform: scaleX(1);
+}
+
+.servicio-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(157, 124, 98, 0.15) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.servicio-card:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.servicio-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(107, 78, 58, 0.5);
+  box-shadow: 0 20px 50px rgba(107, 78, 58, 0.25);
+  background: rgba(250, 240, 225, 0.95);
+}
+
+.servicio-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.servicio-icon {
+  font-size: 3.5rem;
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 4px 8px rgba(157, 124, 98, 0.3));
+}
+
+.servicio-card:hover .servicio-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(157, 124, 98, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 1;
+}
+
+.servicio-card:hover .icon-glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.servicio-name {
+  font-size: 1.1rem;
+  color: #6B4E3A;
+  font-weight: 600;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.servicio-card:hover .servicio-name {
+  color: #4a3d32;
+}
+
+/* Categorías con colores sutiles en tonos crema/marrón */
+.servicio-card[data-category="tecnologia"]:hover {
+  border-color: rgba(107, 78, 58, 0.6);
+}
+
+.servicio-card[data-category="tecnologia"]::before {
+  background: linear-gradient(90deg, rgba(107, 78, 58, 0.7), rgba(107, 78, 58, 0.9));
+}
+
+.servicio-card[data-category="climatizacion"]:hover {
+  border-color: rgba(107, 78, 58, 0.6);
+}
+
+.servicio-card[data-category="climatizacion"]::before {
+  background: linear-gradient(90deg, rgba(107, 78, 58, 0.7), rgba(107, 78, 58, 0.9));
+}
+
+.servicio-card[data-category="cocina"]:hover {
+  border-color: rgba(107, 78, 58, 0.6);
+}
+
+.servicio-card[data-category="cocina"]::before {
+  background: linear-gradient(90deg, rgba(107, 78, 58, 0.7), rgba(107, 78, 58, 0.9));
+}
+
+.servicio-card[data-category="exterior"]:hover {
+  border-color: rgba(107, 78, 58, 0.6);
+}
+
+.servicio-card[data-category="exterior"]::before {
+  background: linear-gradient(90deg, rgba(107, 78, 58, 0.7), rgba(107, 78, 58, 0.9));
+}
+
+.capacidad-card {
+  background: linear-gradient(135deg, rgba(212, 180, 160, 0.5) 0%, rgba(220, 190, 170, 0.6) 100%);
+  color: #4a3d32;
+  border-radius: 25px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  box-shadow: 
+    0 20px 60px rgba(107, 78, 58, 0.25),
+    0 4px 16px rgba(107, 78, 58, 0.2);
+  position: relative;
+  overflow: hidden;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 2px solid rgba(157, 124, 98, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.capacidad-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(245, 235, 220, 0.4) 0%, transparent 70%);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+.capacidad-icon {
+  font-size: 4rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 8px rgba(157, 124, 98, 0.3));
+  position: relative;
+  z-index: 1;
+}
+
+.capacidad-content {
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.capacidad-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #6B4E3A;
+  font-weight: 700;
+}
+
+.capacidad-content p {
+  font-size: 1.3rem;
+  margin: 0;
+  color: #4a3d32;
+  line-height: 1.6;
+}
+
+.capacidad-content strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #6B4E3A;
+  text-shadow: 0 2px 4px rgba(157, 124, 98, 0.2);
+}
+
+@media (max-width: 968px) {
+  .servicios-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .servicios {
+    padding: 60px 20px;
+  }
+  
+  .section-header {
+    margin-bottom: 2rem;
+  }
+  
+  .section-intro {
+    font-size: 1.1rem;
+  }
+  
+  .servicios-intro {
+    margin-bottom: 3rem;
+  }
+  
+  .servicios-description {
+    font-size: 1rem;
+  }
+  
+  .servicios-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  
+  .servicio-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .servicio-icon {
+    font-size: 2.8rem;
+  }
+  
+  .servicio-name {
+    font-size: 0.95rem;
+  }
+  
+  .capacidad-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 2.5rem 2rem;
+    gap: 1.5rem;
+  }
+  
+  .capacidad-icon {
+    font-size: 3.5rem;
+  }
+  
+  .capacidad-content {
+    text-align: center;
+  }
+  
+  .capacidad-content h3 {
+    font-size: 1.5rem;
+  }
+  
+  .capacidad-content p {
+    font-size: 1.1rem;
+  }
+  
+  .capacidad-content strong {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .servicio-card {
+    padding: 1.2rem 0.8rem;
+  }
+  
+  .servicio-icon {
+    font-size: 2.5rem;
+  }
+  
+  .servicio-name {
+    font-size: 0.85rem;
+  }
+}
